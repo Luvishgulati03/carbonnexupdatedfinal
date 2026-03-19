@@ -1,0 +1,27 @@
+# Admin Management Guide
+
+## How to Create the First Admin Account
+For security reasons, the registration form only creates "User" accounts. You must create the first Admin manually.
+
+### Option 1: Use the Setup Script (Creates generic admin)
+We have provided a script to create a default admin account (`admin@carbonnex.com` / `admin`).
+
+```bash
+cd website-backend
+node ensure-admin.js
+```
+
+### Option 2: Promote an Existing User
+If you have registered an account (e.g., `you@example.com`) and want to make it an Admin:
+
+1.  Open terminal in `website-backend` folder.
+2.  Run:
+    ```bash
+    node promote-admin.js you@example.com
+    ```
+
+### Option 3: Manual SQL
+You can also run a direct SQL query:
+```sql
+UPDATE users SET role = 'admin' WHERE email = 'your-email@example.com';
+```
